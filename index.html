@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amit Raj | Creative Developer &amp; Frontend Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Amit Raj, a Computer Science Engineering student and developer building modern web applications, interactive digital experiences and frontend solutions."
+    />
+    <meta name="author" content="Amit Raj" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amit Raj" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Amit Raj | Creative Developer &amp; Frontend Engineer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Amit Raj, a Computer Science Engineering student and developer building modern web applications, interactive digital experiences and frontend solutions."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Amit Raj | Creative Developer &amp; Frontend Engineer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Amit Raj, a Computer Science Engineering student and developer building modern web applications, interactive digital experiences and frontend solutions."
+    />
+    <!-- SITE_META -->
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      try {
+        var stored = localStorage.getItem('amit-portfolio-theme')
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

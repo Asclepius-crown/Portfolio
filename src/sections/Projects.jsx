@@ -49,7 +49,7 @@ export default function Projects() {
     >
       <div className="shell">
         <div className="flex items-center gap-4">
-          <span className="h-px w-8 bg-[var(--accent)]" />
+          <span className="h-px w-8 bg-[var(--project-accent)]" />
           <p className="eyebrow">03 / SELECTED PROJECTS</p>
         </div>
 

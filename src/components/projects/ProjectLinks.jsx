@@ -11,10 +11,15 @@ export default function ProjectLinks({ links = [] }) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="button button--outline min-h-11 px-5"
+            className="group button button--outline min-h-11 px-5"
           >
             {label}
-            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowUpRight
+              size={15}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </a>
         </li>
       ))}

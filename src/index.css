@@ -87,23 +87,108 @@ button {
   font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
 }
 
-.project-surface::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    380px circle at var(--px, 50%) var(--py, 50%),
-    color-mix(in srgb, var(--accent) 8%, transparent),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.5s ease;
+/* Projects: editorial screenshot frames and monochrome stack marks. */
+#work {
+  --project-accent: #8b5cf6;
+  --project-frame: #0b0b0e;
+  --project-frame-line: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme='light'] #work {
+  --project-accent: #6d4fc4;
+  --project-frame: #101014;
+  --project-frame-line: rgba(255, 255, 255, 0.18);
+}
+
+#work .project-frame {
+  background: var(--project-frame);
+  border: 1px solid var(--project-frame-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 80px -48px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+:root[data-theme='light'] #work .project-frame {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 70px -48px rgba(17, 17, 17, 0.45);
+}
+
+#work .project-frame img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#work .stack-logo {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: grayscale(1) brightness(1.35);
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+:root[data-theme='light'] #work .stack-logo {
+  filter: grayscale(1) brightness(0.65);
+}
+
+:root[data-theme='dark'] #work .stack-logo[data-logo='express'],
+:root[data-theme='dark'] #work .stack-logo[data-logo='socketdotio'],
+:root[data-theme='dark'] #work .stack-logo[data-logo='sqlite'] {
+  filter: invert(1) grayscale(1) brightness(1.35);
+}
+
+:root[data-theme='dark'] #work .stack-logo[data-logo='framer'] {
+  filter: grayscale(1) brightness(1.75);
 }
 
 @media (hover: hover) {
-  .project-surface:hover::after {
+  #work .project-frame:hover {
+    border-color: color-mix(in srgb, var(--project-accent) 55%, transparent);
+  }
+
+  #work .project-frame:hover img {
+    transform: scale(1.015);
+  }
+
+  #work .stack-item:hover .stack-logo {
     opacity: 1;
+    filter: none;
+  }
+
+  :root[data-theme='dark']
+    #work
+    .stack-item:hover
+    .stack-logo[data-logo='express'],
+  :root[data-theme='dark']
+    #work
+    .stack-item:hover
+    .stack-logo[data-logo='socketdotio'],
+  :root[data-theme='dark']
+    #work
+    .stack-item:hover
+    .stack-logo[data-logo='sqlite'] {
+    filter: invert(1);
+  }
+}
+
+@media (min-width: 640px) {
+  #work .stack-logo {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #work .project-frame,
+  #work .project-frame img,
+  #work .stack-logo {
+    transition: none;
+  }
+
+  #work .project-frame:hover img {
+    transform: none;
   }
 }
 
